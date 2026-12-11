@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>愛迪樂社區講師工作手冊</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#2a2828;--mut:#6b6560;--line:#e4dfd8;--bg:#f6f4f0;--card:#fff;--co:#ec6d56;--coI:#c2452f;--ye:#f9c059;--yeI:#8a5b00;--te:#24b7bc;--teI:#0f7d82;--f:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-tap-highlight-color:transparent}
+a{color:var(--teI)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(246,244,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
+.dots{display:flex;gap:5px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:var(--co)}.dots i:nth-child(2){background:var(--ye)}.dots i:nth-child(3){background:var(--te)}
+.hd b{font-size:17px;font-weight:900;letter-spacing:-.01em}.hd small{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.sb{position:relative;padding-bottom:8px}
+.sb input{width:100%;border:2px solid var(--line);background:#fff;border-radius:999px;padding:12px 44px 12px 20px;font-size:17px;outline:0}
+.sb input:focus{border-color:var(--ink)}
+.sb button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:50%;background:#ece8e3;cursor:pointer;font-size:18px;display:none}
+.sb.has button{display:block}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* hero */
+.hero{padding:30px 0 8px}
+.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.1;letter-spacing:-.03em;font-weight:900}
+.hero p{color:var(--mut);margin-top:10px;font-size:18px}
+h2{font-size:clamp(26px,5.4vw,38px);letter-spacing:-.02em;line-height:1.2;font-weight:900;margin:44px 0 6px}
+h2 small{display:block;font-size:14px;font-weight:800;color:var(--coI);letter-spacing:.04em;margin-bottom:4px}
+h3{font-size:21px;font-weight:900;line-height:1.3;margin-bottom:6px}
+.lead{color:var(--mut);margin-bottom:14px}
+.card{background:var(--card);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 1px 0 var(--line)}
+.card.t{border-top:8px solid var(--te)}.card.y{border-top:8px solid var(--ye)}.card.c{border-top:8px solid var(--co)}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;background:#e3f5f5;color:var(--teI);margin-bottom:8px}
+.tag.y{background:#fdecc8;color:var(--yeI)}.tag.c{background:#fbe2dc;color:var(--coI)}.tag.k{background:var(--ink);color:#fff}
+ul{padding-left:1.2em}li{margin:6px 0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g2>.card{margin:0}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* situations */
+.sit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.sit a{display:flex;flex-direction:column;gap:6px;justify-content:space-between;min-height:104px;text-decoration:none;color:var(--ink);background:#fff;border-radius:20px;padding:14px;font-weight:800;font-size:17px;line-height:1.3;border-top:6px solid var(--te)}
+.sit a:nth-child(3n+2){border-color:var(--ye)}.sit a:nth-child(3n){border-color:var(--co)}
+.sit a span{font-size:13px;font-weight:700;color:var(--mut)}
+@media (max-width:640px){.sit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* timeline */
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
+.tl>b{grid-column:1;font-size:15px;font-weight:900;background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;align-self:start;white-space:nowrap;margin-top:12px}
+.tl>div{border-bottom:1px solid var(--line);padding:12px 0}.tl>div:last-child{border:0}
+.tl a.more{font-size:14px;font-weight:700;white-space:nowrap}
+@media (max-width:640px){.tl{grid-template-columns:minmax(0,1fr)}.tl>b{justify-self:start}.tl>div{padding-top:6px}}
+/* checklist */
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk label:last-of-type{border:0}
+.chk input{appearance:none;flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:9px;margin-top:2px;display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:var(--te);border-color:var(--te)}.chk input:checked::after{content:"✓";color:#fff;font-weight:900}
+.chk b{display:block}.chk span{color:var(--mut);font-size:15px}
+.btn{border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;cursor:pointer;font-size:16px}
+.btn.dl{display:inline-block;text-decoration:none}.btn.s{background:#ece8e3;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+/* steps */
+.steps{counter-reset:s}
+.steps>div{position:relative;padding:0 0 18px 52px}
+.steps>div::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps>div::after{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.steps>div:last-child::after{display:none}.steps>div:last-child{padding-bottom:0}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mut);font-size:16px}
+ol.n{padding-left:0;list-style:none;counter-reset:n}
+ol.n li{counter-increment:n;position:relative;padding-left:34px}
+ol.n li::before{content:counter(n);position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:#ece8e3;font-size:14px;font-weight:900;display:grid;place-items:center}
+.warn{background:#fdf0ed;border-left:6px solid var(--co);border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:600}
+.note{background:#eef8f8;border-left:6px solid var(--te);border-radius:14px;padding:12px 16px;margin:12px 0}
+/* table */
+.tb{width:100%;border-collapse:collapse;font-size:16px}
+.tb th{text-align:left;font-size:13px;color:var(--mut);font-weight:800;padding:8px 8px;border-bottom:2px solid var(--ink)}
+.tb td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:last-child,.tb th:last-child{text-align:right;white-space:nowrap;font-weight:900}
+.pt{display:inline-block;min-width:3.2em;text-align:center;border-radius:999px;padding:2px 10px;background:#ece8e3;font-weight:900;font-size:15px}
+.pt.p2{background:#fdecc8;color:var(--yeI)}.pt.p3,.pt.p6{background:#fbe2dc;color:var(--coI)}.pt.px{background:var(--co);color:#fff}.pt.g{background:#e3f5f5;color:var(--teI)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fl button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;cursor:pointer}
+.fl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.big{font-size:clamp(40px,9vw,64px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.big small{font-size:.38em;letter-spacing:0;margin-left:4px}
+/* calculators */
+.calc .f{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.calc .f span{color:var(--mut);font-size:14px;display:block}
+.num{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.num button{border:0;background:#f1eeea;width:38px;height:42px;font-size:20px;font-weight:900;cursor:pointer;flex:none}
+.num input{border:0;width:100%;min-width:0;text-align:center;font-weight:900;font-size:18px;outline:0;background:transparent;-moz-appearance:textfield}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none}
+.calc select,.fm input,.fm textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;outline:0;font-size:17px}
+.calc select:focus,.fm input:focus,.fm textarea:focus{border-color:var(--ink)}
+.res{margin-top:14px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.res b{font-size:38px;font-weight:900;color:var(--ye);line-height:1}.res span{font-size:15px;color:#d8d4cf}
+.fm label{display:block;font-weight:800;font-size:15px;margin:12px 0 4px}
+.fm textarea{min-height:88px;resize:vertical}
+.fm .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+mark{background:#ffe28a;color:inherit;border-radius:4px;padding:0 2px}
+.hide{display:none!important}
+#none{display:none;text-align:center;color:var(--mut);padding:50px 0;font-weight:700}
+#cnt{color:var(--mut);font-size:14px;font-weight:700;padding:2px 4px 8px;display:none}
+footer{margin:56px 0 0;background:var(--ink);color:#d8d4cf;padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px}
+footer b{color:#fff;font-size:18px}footer a{color:var(--ye)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;transition:transform .3s;z-index:40}
+#toast.on{transform:translate(-50%,0)}
+@media print{header,nav,.sit,.calc,.row,footer,#toast,.fl{display:none!important}body{background:#fff;font-size:12pt}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="hd"><span class="dots"><i></i><i></i><i></i></span><b>愛迪樂社區講師工作手冊</b><small>V4 ・ 2026/11/23 修訂</small></div>
+ <div class="sb" id="sb"><input id="q" type="search" placeholder="搜尋：代課、遲到、積點、轉介、跌倒…" autocomplete="off" aria-label="搜尋手冊內容"><button id="qx" aria-label="清除搜尋">×</button></div>
+ <nav id="nav"><a href="#quick">重點速覽</a><a href="#rules">合作與守則</a><a href="#flow">服務流程</a><a href="#urgent">異常與異動</a><a href="#points">記點</a><a href="#honor">榮譽積點</a><a href="#awards">年度獎項</a><a href="#refer">轉介獎勵</a><a href="#form">緊急事件紀錄</a><a href="#contact">聯絡</a></nav>
+</div></header>
+
+<main class="wrap">
+<div id="cnt"></div>
+<section class="hero" data-nosearch>
+ <h1>查得到，<br>就做得對。</h1>
+ <p>委任社區老師的工作手冊。直接搜尋，或從下面「我現在遇到的狀況」進去。</p>
+ <div class="row"><a class="btn dl" href="adl-instructor-handbook-v4.pdf" download="愛迪樂社區講師工作手冊V4.pdf">下載原始 PDF（V4，13 頁）</a></div>
+ <div class="sit">
+  <a href="#five">下週要上課，要先做什麼？<span>課前五要素</span></a>
+  <a href="#change">臨時不能到課<span>請假與代課</span></a>
+  <a href="#urgent">長者跌倒或不舒服<span>緊急處理流程</span></a>
+  <a href="#change">想改上課時間或地點<span>課程異動</span></a>
+  <a href="#after">每個月要交什麼？<span>服務紀錄</span></a>
+  <a href="#points">這樣會被記點嗎？<span>記點項目查詢</span></a>
+  <a href="#honor">怎麼累積榮譽積點？<span>積點試算</span></a>
+  <a href="#refer">轉介有獎金嗎？<span>轉介獎金試算</span></a>
+ </div>
+</section>
+
+<h2 id="quick"><small>重點速覽</small>一頁看懂講師必做事項</h2>
+<p class="lead">依服務時間排列；詳細規定與罰則在後面各章。</p>
+<div class="card" data-k="重點 必做 時間軸">
+ <div class="tl">
+  <b>開始服務前</b><div>有經驗者完成行政流程、無經驗者通過實習或考核後才能服務，並加入愛迪樂社區群組。 <a class="more" href="#rules">合作總則 →</a></div>
+  <b>課前一週</b><div>主動聯繫據點負責人，確認課前五要素，並建立電話或 LINE 聯繫管道。 <a class="more" href="#five">五要素 →</a></div>
+  <b>課程當天</b><div>準時到課、不早退；臨時無法到課，最晚課前 1 小時主動告知社區或找代課。儀容整潔、維持專業形象。 <a class="more" href="#during">課程進行 →</a></div>
+  <b>課程進行中</b><div>課程時段是責任時段，不得離開或處理無關業務；依議定課表執行，不得擅自變更時間、地點、方式。 <a class="more" href="#change">課程異動 →</a></div>
+  <b>發生意外</b><div>緊急時立即聯繫社區負責人或撥 119／110；當日課後回報，事後填寫緊急事件紀錄表並追蹤關懷。 <a class="more" href="#urgent">處理流程 →</a></div>
+  <b>每月</b><div>每月 5 日內完成派案系統服務紀錄；完成前後測及課後滿意度調查。 <a class="more" href="#after">課後與行政 →</a></div>
+  <b>每年</b><div>具模組資格者依模組規範完成年度回訓；記點於年底考核後歸零。 <a class="more" href="#penalty">累計罰則 →</a></div>
+ </div>
+</div>
+
+<div class="card t chk" id="five" data-k="課前五要素 課前一週 確認 準備 聯繫據點 材料費 收款 音響 麥克風 人數 禁忌">
+ <span class="tag">課前一週</span><h3>課前五要素：和據點負責人確認</h3>
+ <label><input type="checkbox"><div><b>① 課程時地</b><span>日期、時間、地點、課程內容</span></div></label>
+ <label><input type="checkbox"><div><b>② 長者狀況</b><span>學員狀況、服務禁忌</span></div></label>
+ <label><input type="checkbox"><div><b>③ 參與人數</b><span>預估出席人數</span></div></label>
+ <label><input type="checkbox"><div><b>④ 材料與收款</b><span>是否需要材料費、課程收款方式</span></div></label>
+ <label><input type="checkbox"><div><b>⑤ 場地設備</b><span>音響、麥克風、道具、場地</span></div></label>
+ <div class="row"><button class="btn s" id="chkR">清除勾選</button><span id="chkS" style="color:var(--mut);font-weight:700"></span></div>
+</div>
+
+<div class="card c" id="red" data-k="紅線 重大違規 私接 轉案 外流 教案 簡報 推銷 宗教 保險 政治 產品 洩漏 個資 薪資 停止合作">
+ <span class="tag c">紅線行為</span><h3>違反就記 6 點，或直接停止合作</h3>
+ <ul>
+  <li><b>私接課程，或轉案給非愛迪樂人員</b>：直接停止合作。</li>
+  <li><b>外流教案、簡報、資料</b>：記 6 點。</li>
+  <li><b>未經同意推銷</b>（宗教、產品、保險、政治）：記 6 點。</li>
+  <li><b>洩漏個案資料或公司內部資訊</b>（含薪資）：記 6 點。</li>
+ </ul>
+</div>
+
+<h2 id="rules"><small>壹、合作總則　貳、工作守則</small>合作與守則</h2>
+<div class="g2">
+ <div class="card" data-k="適用對象 效力 簽約 師資 指導員 教練 賠償 法律"><span class="tag k">壹、一</span><h3>適用對象與效力</h3><p>經愛迪樂有限公司面試及簽約的師資、指導員及教練，都要依本手冊執行服務。經查證有缺失或重大影響公司權益時，公司保留法律追訴權及終止合作的權利；造成他人或公司損害者，應負賠償責任。</p></div>
+ <div class="card" data-k="服務資格 實習 考核 經驗 行政流程"><span class="tag k">壹、二</span><h3>服務資格</h3><p>有相關經驗者，完成行政流程後才能提供社區服務；沒有相關經驗者，要通過實習或考核後才能服務。</p></div>
+ <div class="card" data-k="溝通管道 群組 LINE 線上講師群 諮詢"><span class="tag k">壹、三</span><h3>溝通管道</h3><p>講師要加入愛迪樂管理的社區群組。群組會提供委任案件的課程地點、服務內容，並有線上講師群，可以即時諮詢、回饋與排除問題。</p></div>
+ <div class="card" data-k="愛迪樂案件 認定 私接 轉介 邀請 推薦 通報"><span class="tag k">壹、四</span><h3>什麼算愛迪樂案件</h3><p>透過愛迪樂課程管道衍生的案件，或透過愛迪樂人員轉介的案件，都算。例如：愛迪樂講師轉介、據點負責人邀請、據點長者推薦的課程。這類案件私接未通報，將停止合作。</p></div>
+</div>
+<div class="card t" id="before" data-k="課前準備 聯繫 設備 租借 音響 麥克風 道具 治療所 歸還"><span class="tag">貳、一</span><h3>課前準備</h3>
+ <ul><li>了解社區需要的服務項目，課前一週聯繫據點負責人，確認<a href="#five">課前五要素</a>及服務對象概況（學員狀況、服務禁忌）。</li><li>和社區課程負責人建立聯繫方式（電話或 LINE 群組）。</li><li>個人設備（音響、麥克風、道具等）請自行準備或向單位詢問；要借用愛迪樂設備，須到愛迪樂治療所租借，並在規定時間歸還。</li></ul></div>
+<div class="card y" id="during" data-k="課程進行 遲到 早退 到課 代課 變更 責任時段 離開 推銷 儀容 差別待遇 偏見 意外 法律責任"><span class="tag y">貳、二</span><h3>課程進行</h3>
+ <ul><li>依規定時間到達據點，不得任意遲到、早退。臨時無法到課，最晚課前一小時主動告知社區，或自行找代課（緊急事態除外）。</li><li>依和社區討論的課程內容及課表執行；未經社區同意不得變更時間、地點、服務方式。有變更時，要同時告知愛迪樂課程管理人員。</li><li>課程期間是責任時段，不得隨意離開，或做和課程無直接相關的事。因隨意離開或帶領疏失造成學員意外傷害，須負相關法律責任。</li><li>未經社區負責人或代理人同意，不得向學員推銷和課程無關的事物（藥品、商品、宗教、保險、政治等）。</li><li>儀容整齊清潔、保持笑容，維持朝氣及專業形象。</li><li>不因種族、語言、性別、年齡、宗教、國籍、婚姻、政治、社經地位、身體障礙或個人特質，對學員有差別待遇或偏見。</li></ul></div>
+<div class="card c" id="after" data-k="課後 行政 回報 前後測 滿意度 服務紀錄 派案系統 每月5日 回訓 保密 教案 個資 薪資"><span class="tag c">貳、三</span><h3>課後與行政</h3>
+ <ul><li>隨時依社區狀況回報異常；發生意外依<a href="#urgent">異常／緊急狀況處理流程</a>處理。</li><li>完成必要的社區紀錄：課程前後測（依主管機關或單位需求協助執行）及課後滿意度調查。</li><li><b>每月 5 日內</b>完成派案系統服務紀錄，並確實完成登記。</li><li>具模組資格的講師，依模組規範完成每年回訓時數。</li><li>保密義務：未經同意不得把愛迪樂提供的教案、簡報、資料傳給他人；不得洩漏個案資料及公司內部資訊（含薪資）。</li></ul></div>
+
+<h2 id="flow"><small>參、社區課程服務流程</small>從簽約到交紀錄</h2>
+<div class="g2">
+ <div class="card t" data-k="課程類型 模組課程 預防及延緩失能 12堂 2小時 每週"><span class="tag">模組課程</span><h3>預防及延緩失能</h3><p>一般 12 堂，每次 2 小時，每週一次。要依和社區議定的課表執行，不得偏離模組課程安排原則。</p></div>
+ <div class="card y" data-k="課程類型 非模組 一次性 自籌 帶狀"><span class="tag y">非模組課程</span><h3>一次性、帶狀課程</h3><p>一次性課程、社區自籌帶狀課程等，依單位需求安排。</p></div>
+</div>
+<div class="card" data-k="服務流程 簽約 資格 群組 接案 拒絕 聯繫據點 執行課程 前後測 滿意度 服務紀錄">
+ <div class="steps">
+  <div><b>簽約與資格取得</b><span>面試、簽約；有經驗者完成行政流程，無經驗者通過實習或考核</span></div>
+  <div><b>加入社區群組</b><span>接收委任案件資訊；可在線上講師群即時諮詢</span></div>
+  <div><b>接案</b><span>確認時間可以配合再接；接案後不得因個人時間拒絕服務</span></div>
+  <div><b>課前一週聯繫據點</b><span>確認課前五要素與服務對象概況，建立電話／LINE 聯繫管道</span></div>
+  <div><b>執行課程</b><span>準時到課、依課表執行；模組課程 12 堂、每次 2 小時。有異常或異動，看下一章</span></div>
+  <div><b>前後測與滿意度調查</b><span>依主管機關或單位需求協助評估</span></div>
+  <div><b>每月繳交服務紀錄</b><span>每月 5 日內完成派案系統服務紀錄，確實登記</span></div>
+ </div>
+</div>
+
+<h2 id="urgent"><small>參、三　參、四</small>異常、緊急與課程異動</h2>
+<p class="lead">課程中發現異常，例如長者跌倒受傷、身體不適、環境設備異常、人員衝突，先判斷是不是緊急。</p>
+<div class="g2">
+ <div class="card c" data-k="緊急 跌倒 受傷 不適 119 110 通報 回報 紀錄表 追蹤 關懷 意外"><span class="tag c">緊急</span><h3>緊急事件處理</h3>
+  <ol class="n"><li>立即聯繫社區負責人，或撥打 <a href="tel:119">119</a>／<a href="tel:110">110</a></li><li>當日課後回報愛迪樂，並關心現場人員</li><li>事後填寫<a href="#form">緊急事件紀錄表</a></li><li>長者受傷者要持續追蹤與關懷</li></ol></div>
+ <div class="card t" data-k="一般異狀 非緊急 反應 紀錄 人事時地物 群組 諮詢 設備 衝突"><span class="tag">非緊急</span><h3>一般異狀處理</h3>
+  <ol class="n"><li>即時向社區管理單位反應</li><li>簡易紀錄：人、事、時、地、物</li><li>可以在講師群組諮詢處理方式</li></ol></div>
+</div>
+<div class="warn" data-k="未通報 未追蹤 記點 3點 2點">造成長者受傷或不良影響而未通報處理：記 3 點。長者受傷後未追蹤關懷：記 2 點。</div>
+<div class="g2" id="change">
+ <div class="card y" data-k="請假 代課 臨時 無法到課 課前1小時 告知"><span class="tag y">臨時無法到課</span><h3>講師請假／代課</h3>
+  <ol class="n"><li>最晚課前 1 小時主動告知社區（緊急事態除外）</li><li>或自行找代課人員</li><li>告知愛迪樂課程管理人員</li></ol></div>
+ <div class="card t" data-k="變更 異動 時間 地點 內容 方式 同意 模組"><span class="tag">變更課程安排</span><h3>時間／地點／內容／方式</h3>
+  <ol class="n"><li>和社區討論並取得同意</li><li>告知愛迪樂課程管理人員</li><li>依新安排執行；模組課程不得偏離安排原則</li></ol></div>
+</div>
+<div class="warn" data-k="擅自變更 缺課 遲到 早退 記點">未經同意擅自變更、無故缺課：記 2 點。無故遲到早退：記 1 點。</div>
+
+<h2 id="points"><small>肆、記點與消點</small>這樣會被記點嗎？</h2>
+<p class="lead">違規事件經查證屬實後記點，依年度累計。點類別可以只看那一類；也可以用最上面的搜尋。</p>
+<div class="card" data-k="記點項目 違規">
+ <div class="fl" id="pf"></div>
+ <table class="tb"><thead><tr><th>類別</th><th>違規項目</th><th>記點</th></tr></thead><tbody id="pb"></tbody></table>
+</div>
+<div class="card c" id="penalty" data-k="累計罰則 6點 10點 20點 停止派案 解除合作 歸零 年底考核"><span class="tag c">累計罰則</span><h3>點數累計到多少會怎樣</h3>
+ <table class="tb"><thead><tr><th>年度累計</th><th>罰則</th><th></th></tr></thead><tbody>
+  <tr><td><b>未達 6 點</b></td><td>持續服務，正常派案</td><td></td></tr>
+  <tr><td><b>累計達 6 點</b></td><td>停止派新案三個月（視情節嚴重度決定暫停派案）</td><td></td></tr>
+  <tr><td><b>半年內達 10 點</b></td><td>解除合作</td><td></td></tr>
+  <tr><td><b>一年內達 20 點</b></td><td>解除合作</td><td></td></tr>
+ </tbody></table>
+ <p style="margin-top:10px">年底考核完成後，點數歸零，隔年重新計算。</p>
+</div>
+<div class="note" data-k="消點 抵銷 榮譽積點 私接 不得抵銷"><b>消點原則：</b>年度累計的記點，可以用平時累積的<a href="#honor">榮譽積點</a>抵銷，抵銷比例依公司每年度公告。私接課程未通報、或把課程轉給非愛迪樂人員屬重大違規，查證屬實即停止合作，不得用榮譽積點抵銷。</div>
+
+<h2 id="honor"><small>伍、榮譽積點與年度表揚</small>平時累積積點，年底拿獎</h2>
+<p class="lead">在記點制度之外另設榮譽積點：平時依具體、可統計的數據累積，每年年底表揚大會頒發年度獎項。榮譽積點和記點分開累計，並可用來抵銷記點。</p>
+<div class="card" data-k="榮譽積點 計算表 服務量能 回應 行政 4小時 代課 緊急代課 48小時 滿意度 4.5 表揚 加點">
+ <table class="tb"><thead><tr><th>面向</th><th>積點項目</th><th>積點</th></tr></thead><tbody>
+  <tr><td>服務量能</td><td>完成 1 堂社區服務（不論當堂時數）</td><td><span class="pt g">+1／堂</span></td></tr>
+  <tr><td>回應與行政</td><td>當月行政回覆（公司訊息、表單作業、滿意度等）4 小時內回覆</td><td><span class="pt g">+1／次</span></td></tr>
+  <tr><td>回應與行政</td><td>當月於 5 日內完成派案系統服務紀錄</td><td><span class="pt g">+1／月</span></td></tr>
+  <tr><td>支援代課</td><td>緊急代課（原講師於課前 48 小時內提出需求）</td><td><span class="pt g">+2／堂</span></td></tr>
+  <tr><td>支援代課</td><td>一般代課</td><td><span class="pt g">+1／堂</span></td></tr>
+  <tr><td>服務品質</td><td>單期課程滿意度平均達 4.5 分以上（5 分量表）</td><td><span class="pt g">+2／期</span></td></tr>
+  <tr><td>服務品質</td><td>獲社區書面或公開表揚</td><td><span class="pt g">+2／次</span></td></tr>
+ </tbody></table>
+ <p style="margin-top:10px;color:var(--mut)">一般項目 1 點；加權項目（緊急代課、高滿意度、社區表揚）2 點。由課程管理人員每月登錄累計。積點數值可於每年度開始前公告調整。</p>
+</div>
+<div class="card t calc" id="hc" data-nosearch>
+ <span class="tag">試算</span><h3>我今年大概有幾點？</h3>
+ <div class="f"><div>完成的社區服務堂數<span>每堂 +1</span></div><div class="num" data-w="1"></div></div>
+ <div class="f"><div>4 小時內回覆行政訊息的次數<span>每次 +1</span></div><div class="num" data-w="1"></div></div>
+ <div class="f"><div>5 日內完成服務紀錄的月數<span>每月 +1，最多 12</span></div><div class="num" data-w="1" data-max="12"></div></div>
+ <div class="f"><div>緊急代課堂數<span>每堂 +2</span></div><div class="num" data-w="2"></div></div>
+ <div class="f"><div>一般代課堂數<span>每堂 +1</span></div><div class="num" data-w="1"></div></div>
+ <div class="f"><div>滿意度達 4.5 分的期數<span>每期 +2</span></div><div class="num" data-w="2"></div></div>
+ <div class="f"><div>獲社區書面或公開表揚次數<span>每次 +2</span></div><div class="num" data-w="2"></div></div>
+ <div class="res"><span>試算結果，實際以課程管理人員登錄為準</span><b id="hcR">0 點</b></div>
+</div>
+<div class="card y" data-k="制度設計原則 參選資格 重大違規 記點未達6點 回訓 隱私 同意 每人最多2個獎 遞補"><span class="tag y">制度設計原則</span><h3>誰可以參選、怎麼評</h3>
+ <ul><li><b>有數據才算分：</b>每項指標都有明確資料來源（服務紀錄、行政回覆紀錄、代課紀錄、轉介登錄紀錄、滿意度問卷），由課程管理人員每月登錄。</li><li><b>量與質並重：</b>除了服務量與回應速度，也評比課後滿意度。</li><li><b>參選資格：</b>年度無重大違規、年度累計記點未達 6 點；具模組資格者須已完成年度回訓。</li><li><b>個案隱私：</b>個案轉介須經長者本人或家屬同意，紀錄表只登錄個案代號，並遵守保密義務。</li><li><b>分享榮耀：</b>每人最多領 2 個獎，超過者由次高分者遞補。</li></ul></div>
+
+<h2 id="awards"><small>伍、二</small>六個年度獎項</h2>
+<div class="g2">
+ <div class="card t" data-k="深耕服務獎 服務量能 堂數"><span class="tag">服務量能</span><h3>深耕服務獎</h3><p>年度完成服務堂數最多。名額 1 名。</p></div>
+ <div class="card y" data-k="即時響應獎 行政回應 4小時 回覆"><span class="tag y">行政回應</span><h3>即時響應獎</h3><p>公司訊息回覆、表單作業、滿意度等行政回覆，4 小時內回覆積點最高。名額 1 名。</p></div>
+ <div class="card c" data-k="拓點推手獎 課程 企業 轉介"><span class="tag c">課程與企業轉介</span><h3>拓點推手獎</h3><p>成功轉介課程及企業服務案件最多。名額 1 名。</p></div>
+ <div class="card t" data-k="及時雨獎 支援代課 緊急代課 48小時"><span class="tag">支援代課</span><h3>及時雨獎</h3><p>支援代課最多（課前 48 小時內緊急代課加權）。名額 1 名。</p></div>
+ <div class="card y" data-k="健康守門人獎 個案引薦 治療所 日照 居家服務 開案"><span class="tag y">個案引薦</span><h3>健康守門人獎</h3><p>在社區發現有需求的長者，引薦至愛迪樂治療所、日照或相關居家服務並成功開案最多。名額 1 名。</p></div>
+ <div class="card c" data-k="口碑品質獎 服務品質 滿意度 表揚"><span class="tag c">服務品質</span><h3>口碑品質獎</h3><p>課後滿意度年度平均最高，並參考社區書面表揚。名額 1 名。</p></div>
+</div>
+
+<h2 id="refer"><small>伍、四</small>轉介成案，就有獎金</h2>
+<p class="lead">在社區服務中發現課程需求、有照護需求的長者或企業服務機會，轉介給公司後成案，就能領轉介獎金。獎金依實際成案金額計算，不另折算積分。</p>
+<div class="g2">
+ <div class="card t" data-k="轉介獎金 獎金 課程轉介 2% 1000元 800元 12堂 開課"><span class="tag">課程轉介</span><div class="big" style="color:var(--teI)">2%<small>課程費用</small></div><p>課程費用每小時 1,000 元以上，確定開課（每小時 800 元的課程不列入）。上限：每案以一期 12 堂為限。</p></div>
+ <div class="card y" data-k="轉介獎金 獎金 企業服務轉介 2% 1000元 簽約 12堂"><span class="tag y">企業服務轉介</span><div class="big" style="color:var(--yeI)">2%<small>服務費用</small></div><p>服務費用每小時 1,000 元以上，完成簽約並執行。上限：每案以一期 12 堂為限。</p></div>
+ <div class="card c" data-k="轉介獎金 獎金 個案轉介 日照 居家照顧 2000元 一次性 3個月 核銷 6000"><span class="tag c">個案轉介｜日照、居家照顧</span><div class="big" style="color:var(--coI)">2,000<small>元，一次性</small></div><p>引薦至日照中心、居家照顧服務（經本人或家屬同意），個案連續 3 個月核銷金額皆達 6,000 元以上。</p></div>
+ <div class="card c" data-k="轉介獎金 獎金 個案轉介 治療所 居家復能 自費居家服務 2% 12次 開案"><span class="tag c">個案轉介｜治療所、復能、自費居服</span><div class="big" style="color:var(--coI)">2%<small>服務費用</small></div><p>引薦至治療所、居家復能、自費居家服務（經本人或家屬同意），經評估後成功開案。上限：以 12 次服務為限。</p></div>
+</div>
+<div class="card calc" id="rc" data-nosearch>
+ <span class="tag k">試算</span><h3>這個轉介大概有多少獎金？</h3>
+ <div style="margin:8px 0 4px"><select id="rT" aria-label="轉介類型"><option value="course">課程轉介</option><option value="corp">企業服務轉介</option><option value="care">個案轉介：日照、居家照顧</option><option value="clinic">個案轉介：治療所、居家復能、自費居服</option></select></div>
+ <div id="rF"></div>
+ <div class="res"><span id="rN">依實際成案金額計算，這裡只是估算</span><b id="rR">0 元</b></div>
+</div>
+<div class="card" data-k="認定原則 新開發 代課 續辦 加開 事前登錄 補報 成案 不重複發放 最先登錄 每季結算 1月 4月 7月 10月"><span class="tag k">認定原則</span><h3>什麼情況算、什麼時候發</h3>
+ <ul><li><b>限新開發案件：</b>必須是公司原本沒有服務的新單位、新個案或新專案；原有服務單位的代課、續辦或加開課程不列入。</li><li><b>轉介給他人服務也有獎金：</b>轉介的課程不論由自己或公司指派其他老師服務，轉介者都能領。</li><li><b>事前登錄：</b>請在開課、開案或簽約前，把轉介資訊提供給課程管理人員登錄；事後補報不發放。</li><li><b>以成案為準：</b>課程以確定開課、企業服務以完成簽約、個案以服務單位確認開案（日照、居家照顧以連續 3 個月核銷達標）為準；只提供名單而未成案不發放。</li><li><b>不重複發放：</b>同一案件只由 1 人領取，以最先登錄者為準。</li><li><b>結算方式：</b>每季結算一次，於 1、4、7、10 月結算前一季（例：4 月結算 1～3 月）。</li></ul></div>
+
+<h2 id="form"><small>附件一</small>緊急事件紀錄表</h2>
+<p class="lead">在這裡填好，按「複製文字」貼到 LINE 回報，或按「列印」留紙本。內容只留在你的手機上，不會上傳。</p>
+<div class="card fm" data-k="緊急事件紀錄表 附件 回報 通報 追蹤 關懷 紀錄">
+ <div class="two"><div><label for="f1">發生日期</label><input id="f1" type="date"></div><div><label for="f2">發生時間</label><input id="f2" type="time"></div></div>
+ <label for="f3">發生地點</label><input id="f3" placeholder="據點名稱、教室">
+ <label for="f4">發生人</label><input id="f4" placeholder="請寫代號或稱謂，不要寫全名">
+ <label for="f5">發生事件描述</label><textarea id="f5"></textarea>
+ <label for="f6">當下處理方式</label><textarea id="f6"></textarea>
+ <label for="f7">是否通報、通報對象（姓名及聯絡方式）</label><input id="f7" placeholder="例：是，社區負責人王小姐 02-…">
+ <label for="f8">後續追蹤與關懷</label><textarea id="f8"></textarea>
+ <div class="two"><div><label for="f9">紀錄人</label><input id="f9"></div><div><label for="f10">紀錄日期</label><input id="f10" type="date"></div></div>
+ <div class="row"><button class="btn" id="fC">複製文字</button><button class="btn s" id="fP">列印</button><button class="btn s" id="fX">清空</button></div>
+</div>
+
+<h2 id="contact"><small>聯絡</small>有問題找誰</h2>
+<div class="card" data-k="聯絡 電話 信箱 地址 愛迪樂有限公司 同意書 簽署">
+ <p>先在愛迪樂社區群組或線上講師群詢問課程管理人員。</p>
+ <p style="margin-top:8px"><b>愛迪樂有限公司</b><br>電話：<a href="tel:+886225216043">(02) 2521-6043</a><br>信箱：<a href="mailto:adlers@adlers.tw">adlers@adlers.tw</a><br>地址：10491 台北市中山區民生東路二段 127 巷 19 號</p>
+ <div class="row"><a class="btn dl" href="adl-instructor-handbook-v4.pdf" download="愛迪樂社區講師工作手冊V4.pdf">下載原始 PDF（V4，13 頁）</a></div>
+ <p style="margin-top:8px;color:var(--mut)">講師同意書：讀完手冊後，依課程管理人員提供的線上表單簽署，或列印紙本親筆簽名後交回。</p>
+</div>
+<div id="none">找不到相關內容，換個關鍵字試試，例如「代課」「積點」「轉介」。</div>
+</main>
+<footer><div class="wrap"><b>愛迪樂社區講師工作手冊</b><br>V4，修訂日期 2026/11/23。適用對象：委任社區老師。<br>本頁是方便查找的網頁版，內容以公司發給的正式手冊與最新公告為準。</div></footer>
+<div id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+/* 記點表 */
+const PT=[['接案','接案後，因個人時間無法配合而拒絕服務','視情況 1 點',1],['服務品質','未依照課前應注意事項執行','1 點',1],['服務品質','無故遲到、早退','1 點',1],['服務品質','無故缺課','2 點',2],['服務品質','經社區人員或長者反應服務態度、項目需改正，經督導指示後仍未改善','2 點',2],['通報與關懷','課程中造成長者受傷或不良影響，未進行通報及處理','3 點',3],['通報與關懷','造成長者受傷後，未進行事後追蹤與關懷','2 點',2],['服務紀錄','每月未依規定時間繳交服務紀錄','1 點',1],['服務紀錄','服務紀錄繳回後未完成登記，或紀錄不實','1 點',1],['服務紀錄','未完成必要社區紀錄（課程前後測、課後滿意度調查）','1 點',1],['教育訓練','具模組資格者，未依模組規範完成年度回訓','1 點',1],['重大違規','私接課程未通報愛迪樂，或將課程轉給非愛迪樂相關人員','停止合作','x'],['重大違規','未經同意，將愛迪樂提供之教案、簡報、資料傳送他人','6 點',6],['重大違規','未經社區負責人同意，推銷與課程無關之事物（宗教、產品、保險、政治）','6 點',6],['重大違規','洩漏個案資料及公司內部資訊（含薪資）','6 點',6]];
+$('#pb').innerHTML=PT.map(r=>'<tr data-c="'+r[0]+'" data-k="記點 違規 '+r[0]+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td><span class="pt p'+r[3]+'">'+r[2]+'</span></td></tr>').join('');
+const cats=['全部',...new Set(PT.map(r=>r[0]))];
+$('#pf').innerHTML=cats.map((c,i)=>'<button'+(i?'':' class="on"')+'>'+c+'</button>').join('');
+$('#pf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#pf button').forEach(x=>x.classList.toggle('on',x===b));$$('#pb tr').forEach(t=>t.classList.toggle('hide',b.textContent!=='全部'&&t.dataset.c!==b.textContent))};
+/* 數字輸入 */
+const mkNum=(el,on)=>{el.innerHTML='<button type="button" aria-label="減少">−</button><input type="number" inputmode="numeric" min="0" value="'+(el.dataset.v||0)+'"><button type="button" aria-label="增加">＋</button>';const i=el.querySelector('input'),mx=+el.dataset.max||1e7,st=+el.dataset.step||1;const set=v=>{i.value=Math.max(0,Math.min(mx,Math.round(v)||0));on()};el.children[0].onclick=()=>set(+i.value-st);el.children[2].onclick=()=>set(+i.value+st);i.oninput=on;i.onblur=()=>set(+i.value)};
+const hcU=()=>{let t=0;$$('#hc .num').forEach(n=>t+=(+n.querySelector('input').value||0)*+n.dataset.w);$('#hcR').textContent=t+' 點'};
+$$('#hc .num').forEach(n=>mkNum(n,hcU));
+/* 轉介試算 */
+const RF={course:[['每小時課程費用（元）','fee',1200,100],['每堂時數','hr',2,1],['堂數','n',12,1]],corp:[['每小時服務費用（元）','fee',1500,100],['每堂時數','hr',2,1],['堂數','n',12,1]],care:[],clinic:[['每次服務費用（元）','fee',1500,100],['服務次數','n',12,1]]};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const rcU=()=>{const t=$('#rT').value,v={};$$('#rF .num').forEach(n=>v[n.dataset.id]=+n.querySelector('input').value||0);let r=0,note='依實際成案金額計算，這裡只是估算';
+ if(t==='care'){r=2000;note='一次性；個案連續 3 個月核銷皆達 6,000 元以上才發'}
+ else if(t==='clinic'){const n=Math.min(v.n,12);r=v.fee*n*.02;note='服務費用 2%'+(v.n>12?'；超過 12 次以 12 次計':'')}
+ else{if(v.fee<1000){r=0;note='每小時未達 1,000 元，不列入轉介獎金'}else{const n=Math.min(v.n,12);r=v.fee*v.hr*n*.02;note=(t==='course'?'課程':'服務')+'費用 2%'+(v.n>12?'；超過 12 堂以一期 12 堂計':'')}}
+ $('#rR').textContent=fmt(r)+' 元';$('#rN').textContent=note};
+const rcB=()=>{const t=$('#rT').value;$('#rF').innerHTML=RF[t].map(f=>'<div class="f"><div>'+f[0]+'</div><div class="num" data-id="'+f[1]+'" data-v="'+f[2]+'" data-step="'+f[3]+'"></div></div>').join('');$$('#rF .num').forEach(n=>mkNum(n,rcU));rcU()};
+$('#rT').onchange=rcB;rcB();
+/* 五要素勾選 */
+const ck=$$('#five input'),ckU=()=>{const n=ck.filter(c=>c.checked).length;$('#chkS').textContent=n===5?'五項都確認了':'已確認 '+n+' / 5';try{localStorage.setItem('adlhb5',JSON.stringify(ck.map(c=>c.checked)))}catch(e){}};
+try{(JSON.parse(localStorage.getItem('adlhb5'))||[]).forEach((v,i)=>{if(ck[i])ck[i].checked=v})}catch(e){}
+ck.forEach(c=>c.onchange=ckU);$('#chkR').onclick=()=>{ck.forEach(c=>c.checked=false);ckU()};ckU();
+/* 紀錄表 */
+const FL=['發生日期','發生時間','發生地點','發生人','發生事件描述','當下處理方式','是否通報／通報對象','後續追蹤與關懷','紀錄人','紀錄日期'];
+const fs=FL.map((_,i)=>$('#f'+(i+1)));
+try{const d=JSON.parse(localStorage.getItem('adlhbF'))||[];fs.forEach((f,i)=>{if(d[i])f.value=d[i]})}catch(e){}
+fs.forEach(f=>f.oninput=()=>{try{localStorage.setItem('adlhbF',JSON.stringify(fs.map(x=>x.value)))}catch(e){}});
+$('#fC').onclick=async()=>{const t='【緊急事件紀錄表】\n'+FL.map((l,i)=>l+'：'+(fs[i].value||'')).join('\n');try{await navigator.clipboard.writeText(t);toast('已複製，可以貼到 LINE')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('已複製，可以貼到 LINE')}};
+$('#fP').onclick=()=>print();
+$('#fX').onclick=function(){if(this.dataset.s){fs.forEach(f=>f.value='');try{localStorage.removeItem('adlhbF')}catch(e){}delete this.dataset.s;this.textContent='清空';toast('已清空')}else{this.dataset.s=1;this.textContent='再按一次確定清空';setTimeout(()=>{delete this.dataset.s;this.textContent='清空'},3000)}};
+/* 搜尋 */
+const main=$('main'),blocks=$$('main>.card,main>.warn,main>.note,main>.g2>.card,main>.g2'),heads=$$('main>h2,main>.lead'),q=$('#q');
+const items=$$('main .card[data-k],main .warn[data-k],main .note[data-k]').filter(e=>!e.closest('[data-nosearch]'));
+const rows=$$('#pb tr');
+const unmark=()=>$$('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+const markIn=(el,re)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.parentElement||n.parentElement.closest('script,input,textarea,select,button,mark'))return;const t=n.textContent;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;const f=document.createDocumentFragment();let l=0,m;while((m=re.exec(t))){if(m.index>l)f.append(t.slice(l,m.index));const k=document.createElement('mark');k.textContent=m[0];f.append(k);l=m.index+m[0].length;if(!m[0].length)break}if(l<t.length)f.append(t.slice(l));n.replaceWith(f)})};
+const search=()=>{unmark();main.normalize();const v=q.value.trim().toLowerCase();$('#sb').classList.toggle('has',!!v);
+ const all=$$('main>*');
+ if(!v){all.forEach(e=>e.classList.remove('hide'));$$('main .card,main tr').forEach(e=>e.classList.remove('hide'));$('#none').style.display='none';$('#cnt').style.display='none';$('#pf').classList.remove('hide');$$('#pf button').forEach((b,i)=>b.classList.toggle('on',!i));return}
+ const ws=v.split(/\s+/),hit=e=>{const t=(e.textContent+' '+(e.dataset.k||'')).toLowerCase();return ws.every(w=>t.includes(w))};
+ let n=0;items.forEach(e=>{const isTbl=e.querySelector('#pb');let ok;if(isTbl){let k=0;rows.forEach(r=>{const h=hit(r);r.classList.toggle('hide',!h);if(h)k++});ok=k>0;n+=k}else{ok=hit(e);if(ok)n++}e.classList.toggle('hide',!ok)});
+ $('#pf').classList.add('hide');
+ $$('main [data-nosearch]').forEach(e=>e.classList.add('hide'));heads.forEach(e=>e.classList.add('hide'));
+ $$('main>.g2').forEach(g=>g.classList.toggle('hide',!g.querySelector('.card:not(.hide)')));
+ $('#none').style.display=n?'none':'block';$('#cnt').style.display='block';$('#cnt').textContent='找到 '+n+' 筆和「'+q.value.trim()+'」有關的內容';
+ const re=new RegExp(ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi');items.forEach(e=>{if(!e.classList.contains('hide'))markIn(e,re)});
+ scrollTo({top:0})};
+let st;q.oninput=()=>{clearTimeout(st);st=setTimeout(search,160)};
+$('#qx').onclick=()=>{q.value='';search();q.focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&q.value){q.value='';search()}});
+/* 導覽高亮 */
+const links=$$('#nav a'),secs=links.map(a=>$(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,k)=>l.classList.toggle('on',k===i));links[i].scrollIntoView({inline:'center',block:'nearest'})}}),{rootMargin:'-130px 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+</body>
+</html>
